@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic Meta Tags: Page encoding ane mobile responsive viewport mate -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1 - Basic Logic Programs | Virajkumar Undaviya</title>
+    
+    <!-- Google Fonts CDN: Poppins & Fira Code font mate -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3 CSS CDN: Responsive layout, cards, inputs ane buttons mate -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6.5 Icons CDN: UI ane social media icons mate -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* CSS Variables: */
+        :root {
+            --primary-color: #4f46e5;
+            --secondary-color: #0ea5e9;
+            --dark-bg: #0f172a;
+            --light-bg: #f8fafc;
+            --text-dark: #1e293b;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--light-bg);
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar Styling (Same as Home Page) */
+        .navbar {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 14px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #fff !important;
+        }
+
+        .navbar-brand span {
+            color: var(--secondary-color);
+        }
+
+        .nav-link {
+            color: #cbd5e1 !important;
+            font-weight: 500;
+            margin: 0 6px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--secondary-color) !important;
+        }
+
+        /* Page Title Banner */
+        .page-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #fff;
+            padding: 115px 0 55px;
+        }
+
+        /* Program Card Design */
+        .logic-card {
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .logic-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+            border-color: var(--primary-color);
+        }
+
+        .logic-card-header {
+            background: #f1f5f9;
+            padding: 14px 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logic-card-body {
+            padding: 22px;
+        }
+
+        /* Result Output Box */
+        .result-box {
+            background: #eef2ff;
+            border-left: 4px solid var(--primary-color);
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            color: var(--dark-bg);
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Quick Section Navigation Pills */
+        .quick-nav-pills .btn {
+            font-size: 0.85rem;
+            border-radius: 50px;
+            padding: 6px 15px;
+        }
+
+        /* Floating WhatsApp Icon */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: #fff;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            text-decoration: none;
+        }
+
+        /* Footer Styling (Same as Home Page) */
+        footer {
+            background: var(--dark-bg);
+            color: #cbd5e1;
+            padding: 60px 0 25px;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            height: 100%;
+            transition: border-color 0.3s;
+        }
+
+        .contact-card:hover {
+            border-color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- section-1 main-header (navigation) -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Viraj<span>.dev</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#frontend-skills">HTML/CSS/BS/JS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#wordpress-section">WordPress (16+ Sites)</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#get-in-touch">Get In Touch</a></li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-outline-info btn-sm rounded-pill px-3 fw-semibold" href="index.html">
+                            <i class="fa-solid fa-arrow-left me-1"></i> Back to Portfolio
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- section-2 banner main page --> 
+    <section class="page-banner text-center">
+        <div class="container">
+            <span class="badge bg-warning text-dark px-3 py-2 rounded-pill mb-2 fw-semibold">
+                <i class="fa-brands fa-js me-1"></i> JavaScript Core Module 01
+            </span>
+            <h1 class="fw-bold mb-2">1 - Basic Logic Programs</h1>
+            <p class="text-light opacity-75 mb-4">Interactive JavaScript arithmetic, comparison, and financial calculation programs</p>
+            
+            <!-- Quick Jump Section Links -->
+            <div class="d-flex flex-wrap justify-content-center gap-2 quick-nav-pills">
+                <a href="#" class="btn btn-outline-light">1. Calculator</a>
+                <a href="#" class="btn btn-outline-light">2. Odd / Even</a>
+                <a href="#" class="btn btn-outline-light">3. Positive / Negative</a>
+                <a href="#" class="btn btn-outline-light">4. Max of 2 Numbers</a>
+                <a href="#" class="btn btn-outline-light">5. Max of 3 Numbers</a>
+                <a href="#" class="btn btn-outline-light">6. Percentage</a>
+                <a href="#" class="btn btn-outline-light">7. Simple Interest</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- section-3 1 to 7  basic logic programs section-wisebanner main page --> 
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+
+                <!-- PROGRAM 1: Calculator -->
+                <div class="col-lg-6" id="sec-calculator">
+                    <div class="logic-card">
+                        <div class="logic-card-header">
+                            <h5 class="fw-bold mb-0"><i class="fa-solid fa-calculator text-primary me-2"></i>1. Arithmetic Calculator</h5>
+                            <span class="badge bg-primary">Program 01</span>
+                        </div>
+                        <div class="logic-card-body">
+                            <div class="row g-2 mb-3">
+                                <div class="col-6">
+                                    <label class="form-label small fw-semibold">First Number</label>
+                                    <input type="number" id="calcNum1" class="form-control" placeholder="e.g. 20">
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label small fw-semibold">Second Number</label>
+                                    <input type="number" id="calcNum2" class="form-control" placeholder="e.g. 5">
+                                </div>
+                            </div>
+                            <!-- Arithmetic Operator Buttons -->
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <button class="btn btn-primary flex-fill fw-bold" onclick="runCalculator('+')">+ Add</button>
+                                <button class="btn btn-secondary flex-fill fw-bold" onclick="runCalculator('-')">− Sub</button>
+                                <button class="btn btn-info text-white flex-fill fw-bold" onclick="runCalculator('*')">× Mul</button>
+                                <button class="btn btn-warning flex-fill fw-bold" onclick="runCalculator('/')">÷ Div</button>
+                                <button class="btn btn-outline-danger" onclick="clearInputs(['calcNum1','calcNum2'], 'calcResult')">Clear</button>
+                            </div>
+                            <div class="result-box" id="calcResult">Result will appear here...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROGRAM 2: ODD / EVEN Checking-->
+                <div class="col-lg-6" id="sec-oddeven">
+                    <div class="logic-card">
+                        <div class="logic-card-header">
+                            <h5 class="fw-bold mb-0"><i class="fa-solid fa-divide text-success me-2"></i>2. Odd / Even Number Checking</h5>
+                            <span class="badge bg-success">Program 02</span>
+                        </div>
+                        <div class="logic-card-body">
+                            <p class="small text-muted mb-2">Checks whether a number is divisible by 2 using modulus (<code>%</code>) operator.</p>
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold">Enter Any Integer Number</label>
+                                <input type="number" id="oddEvenInput" class="form-control" placeholder="e.g. 14 or 27">
+                            </div>
+                            <div class="d-flex gap-2 mb-3">
+                                <button class="btn btn-success w-100 fw-semibold" onclick="checkOddEven()">Check Odd / Even</button>
+                                <button class="btn btn-outline-danger" onclick="clearInputs(['oddEvenInput'], 'oddEvenResult')">Clear</button>
+                            </div>
+                            <div class="result-box" id="oddEvenResult">Result will appear here...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROGRAM 3: POSITIVE / NEGATIVE Number -->
+                <div class="col-lg-6" id="sec-posneg">
+                    <div class="logic-card">
+                        <div class="logic-card-header">
+                            <h5 class="fw-bold mb-0"><i class="fa-solid fa-plus-minus text-info me-2"></i>3. Positive / Negative / Zero Check</h5>
+                            <span class="badge bg-info text-dark">Program 03</span>
+                        </div>
+                        <div class="logic-card-body">
+                            <p class="small text-muted mb-2">Checks if the entered number is greater than 0, less than 0, or Zero.</p>
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold">Enter Any Number (+ or −)</label>
+                                <input type="number" id="posNegInput" class="form-control" placeholder="e.g. -15 or 42">
+                            </div>
+                            <div class="d-flex gap-2 mb-3">
+                                <button class="btn btn-info text-white w-100 fw-semibold" onclick="checkPosNeg()">Check Number Sign</button>
+                                <button class="btn btn-outline-danger" onclick="clearInputs(['posNegInput'], 'posNegResult')">Clear</button>
+                            </div>
+                            <div class="result-box" id="posNegResult">Result will appear here...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROGRAM 4: Find the Largest Number Among Two Numbers.(MAXIMUM OF 2 NUMBERS) -->
+                <div class="col-lg-6" id="sec-max2">
+                    <div class="logic-card">
+                        <div class="logic-card-header">
+                            <h5 class="fw-bold mb-0"><i class="fa-solid fa-greater-than text-warning me-2"></i>4. Find the Largest Number Among Two Numbers. (Max of 2)</h5>
+                            <span class="badge bg-warning text-dark">Program 04</span>
+                        </div>
+                        <div class="logic-card-body">
+                            <div class="row g-2 mb-3">
+                                <div class="col-6">
+                                    <label class="form-label small fw-semibold">First No. (Number 1)</label>
+                                    <input type="number" id="max2Num1" class="form-control" placeholder="e.g. 45">
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label small fw-semibold">Second No. (Number 2)</label>
+                                    <input type="number" id="max2Num2" class="form-control" placeholder="e.g. 88">
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 mb-3">
+                                <button class="btn btn-warning w-100 fw-semibold" onclick="findMaxOfTwo()">Large No. (Find Largest)</button>
+                                <button class="btn btn-outline-danger" onclick="clearInputs(['max2Num1','max2Num2'], 'max2Result')">Clear</button>
+                            </div>
+                            <div class="result-box" id="max2Result">Result will appear here...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROGRAM 5: Find the Largest Number Among Three Numbers. (MAXIMUM OF 3 NUMBERS) -->
+                <div class="col-12" id="sec-max3">
+                    <div class="logic-card">
+                        <div class="logic-card-header">
+                            <h5 class="fw-bold mb-0"><i class="fa-solid fa-ranking-star text-danger me-2"></i>5. Find the Largest Number Among Three Numbers. (Max of 3 Numbers)</h5>
+                            <span class="badge bg-danger">Program 05</span>
+                        </div>
+                        <div class="logic-card-body">
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-semibold">First No. (Number 1)</label>
+                                    <input type="number" id="max3Num1" class="form-control" placeholder="e.g. 25">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-semibold">Second No. (Number 2)</label>
+                                    <input type="number" id="max3Num2" class="form-control" placeholder="e.g. 92">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-semibold">Third No. (Number 3)</label>
+                                    <input type="number" id="max3Num3" class="form-control" placeholder="e.g. 64">
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 mb-3">
+                                <button class="btn btn-danger px-4 fw-semibold" onclick="findMaxOfThree()">Large No.(Find Largest of 3)</button>
+                                <button class="btn btn-outline-secondary" onclick="clearInputs(['max3Num1','max3Num2','max3Num3'], 'max3Result')">Clear</button>
+                            </div>
+                            <div class="result-box" id="max3Result">Result will appear here...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROGRAM 6: Percentage Calculator -->
+                <div class="col-lg-6" id="sec-percentage">
+                    <div class="logic-card">
+                        <div class="logic-card-header">
+                            <h5 class="fw-bold mb-0"><i class="fa-solid fa-percent text-primary me-2"></i>6. Percentage Calculator</h5>
+                            <span class="badge bg-primary">Program 06</span>
+                        </div>
+                        <div class="logic-card-body">
+                            <div class="row g-2 mb-3">
+                                <div class="col-6">
+                                    <label class="form-label small fw-semibold">Obtained Marks / Value</label>
+                                    <input type="number" id="obtMarks" class="form-control" placeholder="e.g. 425">
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label small fw-semibold">Total Marks / Value</label>
+                                    <input type="number" id="totMarks" class="form-control" placeholder="e.g. 500">
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 mb-3">
+                                <button class="btn btn-primary w-100 fw-semibold" onclick="calculatePercentage()">Calculate Percentage (%)</button>
+                                <button class="btn btn-outline-danger" onclick="clearInputs(['obtMarks','totMarks'], 'percResult')">Clear</button>
+                            </div>
+                            <div class="result-box" id="percResult">Result will appear here...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROGRAM 7: Simple Interest Calculator -->
+                <div class="col-lg-6" id="sec-si">
+                    <div class="logic-card">
+                        <div class="logic-card-header">
+                            <h5 class="fw-bold mb-0"><i class="fa-solid fa-indian-rupee-sign text-success me-2"></i>7. Simple Interest Calculator</h5>
+                            <span class="badge bg-success">Program 07</span>
+                        </div>
+                        <div class="logic-card-body">
+                            <div class="row g-2 mb-3">
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-semibold">Principal (P ₹)</label>
+                                    <input type="number" id="siPrincipal" class="form-control" placeholder="e.g. 10000">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-semibold">Rate (R %)</label>
+                                    <input type="number" id="siRate" class="form-control" placeholder="e.g. 8">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-semibold">Time (N Years)</label>
+                                    <input type="number" id="siTime" class="form-control" placeholder="e.g. 2">
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 mb-3">
+                                <button class="btn btn-success w-100 fw-semibold" onclick="calculateSimpleInterest()">Calculate SI & Total</button>
+                                <button class="btn btn-outline-danger" onclick="clearInputs(['siPrincipal','siRate','siTime'], 'siResult')">Clear</button>
+                            </div>
+                            <div class="result-box" id="siResult">Result will appear here...</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- section-4 Footer --> 
+    <footer id="get-in-touch">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="text-white fw-bold">Get In Touch</h2>
+                <p class="text-secondary">Feel free to reach out for Front-End Development or WordPress projects</p>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card text-center">
+                        <i class="fa-solid fa-location-dot fa-2x text-info mb-3"></i>
+                        <h6 class="text-white fw-bold">Virajkumar Undaviya</h6>
+                        <p class="small text-secondary mb-0">Ahmedabad, Gujarat, India</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card text-center">
+                        <i class="fa-solid fa-phone fa-2x text-primary mb-3"></i>
+                        <h6 class="text-white fw-bold">Mobile Number</h6>
+                        <a href="tel:+917359870844" class="small text-decoration-none text-info">+91 73598 70844</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card text-center">
+                        <i class="fa-brands fa-whatsapp fa-2x text-success mb-3"></i>
+                        <h6 class="text-white fw-bold">WhatsApp</h6>
+                        <a href="https://wa.me/917359870844" target="_blank" class="small text-decoration-none text-success">
+                            Chat on +91 73598 70844
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card text-center">
+                        <i class="fa-brands fa-linkedin fa-2x text-primary mb-3"></i>
+                        <h6 class="text-white fw-bold">LinkedIn</h6>
+                        <a href="https://linkedin.com/in/virajkumar-undaviya-93210114b" target="_blank" class="small text-decoration-none text-info">
+                            View Professional Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-secondary">
+            <div class="text-center small text-secondary">
+                &copy; 2026 <strong>Virajkumar Undaviya</strong>. Designed & Coded with HTML5, CSS3, Bootstrap 5 & JavaScript.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Icon Button -->
+    <a href="https://wa.me/917359870844" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Bootstrap 5.3 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ================= JAVASCRIPT LOGIC FOR ALL 7 PROGRAMS ================= -->
+    <script>
+        // Helper Function: Input fields ane Result box clear karva mate
+       function clearInputs(inputIds, resultId) {
+            inputIds.forEach(id => document.getElementById(id).value = '');
+            document.getElementById(resultId).innerText = 'Result will appear here...';
+        }
+
+        // 1. Arithmetic Calculator Logic
+        function runCalculator(operator) {
+            const n1 = parseFloat(document.getElementById('calcNum1').value);
+            const n2 = parseFloat(document.getElementById('calcNum2').value);
+            const resBox = document.getElementById('calcResult');
+
+            if (isNaN(n1) || isNaN(n2)) {
+                resBox.innerText = 'Please enter both numbers!';
+                return;
+            }
+
+            let ans;
+            if (operator === '+') ans = n1 + n2;
+            else if (operator === '-') ans = n1 - n2;
+            else if (operator === '*') ans = n1 * n2;
+            else if (operator === '/') {
+                if (n2 === 0) {
+                    resBox.innerText = 'Cannot divide by zero!';
+                    return;
+                }
+                ans = (n1 / n2).toFixed(2);
+            }
+            resBox.innerText = `Answer: ${n1} ${operator} ${n2} = ${ans}`;
+        }
+
+        // 2. Odd / Even Checking Logic
+        function checkOddEven() {
+            const val = document.getElementById('oddEvenInput').value;
+            const resBox = document.getElementById('oddEvenResult');
+
+            if (val === '') {
+                resBox.innerText = 'Please enter a number!';
+                return;
+            }
+            const num = parseInt(val);
+            if (num % 2 === 0) {
+                resBox.innerText = `${num} is an EVEN Number`;
+            } else {
+                resBox.innerText = `${num} is an ODD Number`;
+            }
+        }
+
+        // 3. Positive / Negative / Zero Checking Logic
+        function checkPosNeg() {
+            const val = document.getElementById('posNegInput').value;
+            const resBox = document.getElementById('posNegResult');
+
+            if (val === '') {
+                resBox.innerText = 'Please enter a number!';
+                return;
+            }
+            const num = parseFloat(val);
+            if (num > 0) {
+                resBox.innerText = `${num} is a POSITIVE No.`;
+            } else if (num < 0) {
+                resBox.innerText = `${num} is a NEGATIVE No.`;
+            } else {
+                resBox.innerText = `The No. is ZERO`;
+            }
+        }
+
+        // 4. બે નંબરમાંથી મોટો નંબર (Maximum of 2 Numbers)
+        function findMaxOfTwo() {
+            const a = parseFloat(document.getElementById('max2Num1').value);
+            const b = parseFloat(document.getElementById('max2Num2').value);
+            const resBox = document.getElementById('max2Result');
+
+            if (isNaN(a) || isNaN(b)) {
+                resBox.innerText = 'Please Enter Two No.';
+                return;
+            }
+
+            if (a > b) {
+                resBox.innerText = `Large No. (Largest): ${a}`;
+            } else if (b > a) {
+                resBox.innerText = `Large No. (Largest): ${b}`;
+            } else {
+                resBox.innerText = `Both are Same (${a} = ${b})`;
+            }
+        }
+
+        // 5. ત્રણ નંબરમાંથી મોટો નંબર (Maximum of 3 Numbers)
+        function findMaxOfThree() {
+            const a = parseFloat(document.getElementById('max3Num1').value);
+            const b = parseFloat(document.getElementById('max3Num2').value);
+            const c = parseFloat(document.getElementById('max3Num3').value);
+            const resBox = document.getElementById('max3Result');
+
+            if (isNaN(a) || isNaN(b) || isNaN(c)) {
+                resBox.innerText = 'Please Enter Three No.';
+                return;
+            }
+
+            let largest;
+            if (a >= b && a >= c) {
+                largest = a;
+            } else if (b >= a && b >= c) {
+                largest = b;
+            } else {
+                largest = c;
+            }
+            resBox.innerText = `Find the Largest Number Among Three No.  (Largest): ${largest}`;
+        }
+
+        // 6. Percentage Calculator Logic: (Obtained / Total) * 100
+        function calculatePercentage() {
+            const obtained = parseFloat(document.getElementById('obtMarks').value);
+            const total = parseFloat(document.getElementById('totMarks').value);
+            const resBox = document.getElementById('percResult');
+
+            if (isNaN(obtained) || isNaN(total) || total <= 0) {
+                resBox.innerText = 'Please enter valid obtained and total values!';
+                return;
+            }
+
+            const percentage = ((obtained / total) * 100).toFixed(2);
+            resBox.innerText = `Percentage: ${percentage}%`;
+        }
+
+        // 7. Simple Interest Calculator Logic: SI = (P * R * N) / 100
+        function calculateSimpleInterest() {
+            const p = parseFloat(document.getElementById('siPrincipal').value);
+            const r = parseFloat(document.getElementById('siRate').value);
+            const n = parseFloat(document.getElementById('siTime').value);
+            const resBox = document.getElementById('siResult');
+
+            if (isNaN(p) || isNaN(r) || isNaN(n) || p < 0 || r < 0 || n < 0) {
+                resBox.innerText = 'Please enter valid Principal, Rate, and Years!';
+                return;
+            }
+
+            const si = (p * r * n) / 100;
+            const totalAmount = p + si;
+            resBox.innerText = `Simple Interest: ₹${si.toFixed(2)} | Total Amount: ₹${totalAmount.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>

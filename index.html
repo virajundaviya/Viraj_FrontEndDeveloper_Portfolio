@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic Meta Tags: Page encoding ane mobile responsive viewport mate -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virajkumar Undaviya | Front-End & WordPress Developer</title>
+    
+    <!-- Google Fonts CDN: Modern typography (Poppins & Fira Code) load -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3 CSS CDN: Responsive grid system, cards, buttons & accordion layout -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 6.5 Icons CDN: Social media, WhatsApp, LinkedIn & UI icons mate -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    
+    <style>
+        /* CSS Variables: */
+        :root {
+            --primary-color: #4f46e5;
+            --secondary-color: #0ea5e9;
+            --wordpress-color: #21759b;
+            --dark-bg: #0f172a;
+            --light-bg: #f8fafc;
+            --text-dark: #1e293b;
+        }
+
+        /* Global Body Styling: Font family & smooth scrolling */
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--light-bg);
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar Styling: Top fixed glassmorphism main-header */
+        .navbar {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 14px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: #fff !important;
+        }
+
+        .navbar-brand span {
+            color: var(--secondary-color);
+        }
+
+        .nav-link {
+            color: #cbd5e1 !important;
+            font-weight: 500;
+            margin: 0 6px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--secondary-color) !important;
+        }
+
+        /* Hero Section: Top introduction banner background & spacing */
+        .hero-section {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #fff;
+            padding: 130px 0 80px;
+        }
+
+        .hero-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+        }
+
+        .hero-title span {
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Skill & Project Cards: Hover effect & border radius  */
+        .skill-box {
+            background: #fff;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+
+        .skill-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border-color: var(--primary-color);
+        }
+
+        /* WordPress Accordion Section Styling */
+        .wp-badge {
+            background-color: rgba(33, 117, 155, 0.12);
+            color: var(--wordpress-color);
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: #eef2ff;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .project-row {
+            padding: 12px 15px;
+            border-bottom: 1px solid #f1f5f9;
+            transition: background 0.2s;
+        }
+
+        .project-row:hover {
+            background-color: #f8fafc;
+        }
+
+        .project-row:last-child {
+            border-bottom: none;
+        }
+
+        /* Floating WhatsApp Quick Button: Direct chat */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: #fff;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            color: #fff;
+        }
+
+        /* Footer Get In Touch Styling */
+        footer {
+            background: var(--dark-bg);
+            color: #cbd5e1;
+            padding: 60px 0 25px;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            height: 100%;
+            transition: border-color 0.3s;
+        }
+
+        .contact-card:hover {
+            border-color: var(--secondary-color);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- section -1 Main header (navigation bar) postion fix --> 
+    <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#home">Viraj<span>.dev</span></a>
+            <!-- Mobile view mate Hamburger toggle button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#frontend-skills">HTML/CSS/BS/JS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#wordpress-section">WordPress (16+ Sites)</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#get-in-touch">Get In Touch</a></li>                   
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section-2 Hero --> 
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <span class="badge bg-info text-dark mb-3 px-3 py-2 rounded-pill">
+                        <i class="fa-solid fa-laptop-code me-1"></i> Front-End & WordPress Web Developer
+                    </span>
+                    <h1 class="hero-title mb-3">Hi, I'm <span>Virajkumar Undaviya</span></h1>
+                    <p class="lead text-light opacity-75 mb-4">
+                        Building responsive front-end interfaces using <strong>HTML5, CSS3, Bootstrap 5, & JavaScript</strong> alongside <strong>16+ live WordPress websites</strong> for schools, NGOs, and businesses.
+                    </p>
+                    <!-- Action Buttons: Website sections direct jump -->
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#frontend-skills" class="btn btn-primary btn-lg rounded-pill px-4">
+                            <i class="fa-solid fa-layer-group me-2"></i>Explore UI Modules
+                        </a>
+                        <!-- Button click WordPress Accordion open -->
+                        <button type="button" class="btn btn-outline-info btn-lg rounded-pill px-4" onclick="openWordPressAccordion()">
+                            <i class="fa-brands fa-wordpress me-2"></i>Visit Website (16+ Live Sites)
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <div class="p-4 rounded-4 bg-dark border border-secondary text-start">
+                        <h6 class="text-info mb-3"><i class="fa-solid fa-user-check me-2"></i>Developer Quick Profile</h6>
+                        <p class="small mb-2"><i class="fa-solid fa-location-dot text-danger me-2"></i>Ahmedabad, Gujarat, India</p>
+                        <p class="small mb-2"><i class="fa-solid fa-phone text-success me-2"></i>+91 73598 70844</p>
+                        <p class="small mb-3"><i class="fa-brands fa-wordpress text-info me-2"></i>19+ Live Production Websites</p>
+                        <a href="https://linkedin.com/in/virajkumar-undaviya-93210114b" target="_blank" class="btn btn-light btn-sm w-100 fw-semibold">
+                            <i class="fa-brands fa-linkedin text-primary me-1"></i> Connect on LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section-3 core front-End Technologies -->
+    <section id="frontend-skills" class="py-5">
+        <div class="container py-3">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Core Front-End Technologies</h2>
+                <p class="text-muted">Clean, responsive, and interactive web development stack</p>
+            </div>
+            <!-- 4 Responsive Columns: Desktop par 4 ane mobile par 2 column dekhase -->
+            <div class="row g-4">
+                <div class="col-6 col-lg-3">
+                    <div class="skill-box text-center">
+                        <i class="fa-brands fa-html5 fa-3x text-danger mb-3"></i>
+                        <h5 class="fw-bold">HTML5</h5>
+                       
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="skill-box text-center">
+                        <i class="fa-brands fa-css3-alt fa-3x text-primary mb-3"></i>
+                        <h5 class="fw-bold">CSS3</h5>
+                        
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="skill-box text-center">
+                        <i class="fa-brands fa-bootstrap fa-3x mb-3" style="color:#7952b3;"></i>
+                        <h5 class="fw-bold">Bootstrap 5</h5>
+                       
+                    </div>
+                </div>              
+               <div class="col-6 col-lg-3">
+    <div class="skill-box text-center d-flex flex-column justify-content-between">
+        <div>
+            <i class="fa-brands fa-js fa-3x text-warning mb-3"></i>
+            <h5 class="fw-bold">JavaScript</h5>
+            <p class="small text-muted mb-3">Core programming logic, loops, arrays & string manipulation.</p>
+        </div>        
+        
+        <!-- Bootstrap Dropdown Menu ("Select") -->
+        <div class="dropdown">
+            <button class="btn btn-warning btn-sm rounded-pill px-4 fw-semibold dropdown-toggle" type="button" id="jsLogicDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                Select
+            </button>
+            <ul class="dropdown-menu shadow-sm text-start" aria-labelledby="jsLogicDropdown">
+                <li>
+                    <a class="dropdown-item small" href="basic-logic.html">
+                        1 - Basic Logic
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item small" href="#">
+                        2 - Conditional Logic (if-else, switch)
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item small" href="#">
+                        3 - Loop Logic (for, while, do-while)
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item small" href="#">
+                        4 - Array Logic
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item small" href="#">
+                        5 - String Logic
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Section-4 Wordpress Developer(19 Live Webstites in Accordion) -->
+    <section id="wordpress-section" class="py-5">
+        <div class="container py-3">
+            <div class="text-center mb-4">
+                <div class="wp-badge mb-2">
+                    <i class="fa-brands fa-wordpress me-1"></i> WordPress Development Portfolio
+                </div>
+                <h2 class="fw-bold">16+ Live School & Business Websites</h2>
+                <p class="text-muted mx-auto" style="max-width: 650px;">
+                    I have designed, developed, and deployed 19+ static and dynamic WordPress websites for schools, educational trusts, construction firms, and export businesses. Click the button below to view all live website links.
+                </p>
+
+                <!-- Main Trigger Button: Aa button par click karta niche nu Accordion open/close thashe -->
+                <button class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm mt-2" type="button" data-bs-toggle="collapse" data-bs-target="#wpWebsitesCollapse" aria-expanded="false" aria-controls="wpWebsitesCollapse">
+                    <i class="fa-solid fa-globe me-2"></i> Visit Website (View All 19 Live Projects)
+                    <i class="fa-solid fa-chevron-down ms-2 small"></i>
+                </button>
+            </div>
+
+            <!-- Bootstrap Accordion / Collapse Container -->
+            <div class="row justify-content-center mt-4">
+                <div class="col-lg-10">
+                    <div class="collapse" id="wpWebsitesCollapse">
+                        <div class="accordion shadow-sm" id="wpProjectsAccordion">
+                            
+                            <!-- Accordion Item 1: School & Educational Websites -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#schoolSitesPanel" aria-expanded="true">
+                                        <i class="fa-solid fa-graduation-cap text-primary me-2"></i>
+                                        Schools, Colleges & Educational Institutions Websites (11 Sites)
+                                    </button>
+                                </h2>
+                                <div id="schoolSitesPanel" class="accordion-collapse collapse show" data-bs-parent="#wpProjectsAccordion">
+                                    <div class="accordion-body p-0">
+                                        <!-- Website 1 -->
+                                        <div class="project-row d-flex flex-wrap justify-content-between align-items-center">
+                                            <div>
+                                                <span class="badge bg-primary me-2">1</span>
+                                                <strong>Wankaner Royal School</strong>
+                                                <small class="text-muted d-block d-sm-inline ms-sm-2">(wankanerroyalschool.org)</small>
+                                            </div>
+                                            <a href="https://wankanerroyalschool.org/" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill mt-2 mt-sm-0">
+                                                Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                            </a>
+                                        </div>
+                                        <!-- Website 2 -->
+                                        <div class="project-row d-flex flex-wrap justify-content-between align-items-center">
+                                            <div>
+                                                <span class="badge bg-primary me-2">2</span>
+                                                <strong>OBPS School</strong>
+                                                <small class="text-muted d-block d-sm-inline ms-sm-2">(obps.in)</small>
+                                            </div>
+                                            <a href="https://obps.in/" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill mt-2 mt-sm-0">
+                                                Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                            </a>
+                                        </div>
+                                        <!-- Website 5 -->
+                                        <div class="project-row d-flex flex-wrap justify-content-between align-items-center">
+                                            <div>
+                                                <span class="badge bg-primary me-2">3</span>
+                                                <strong>Don Bosco School Vadodara</strong>
+                                                <small class="text-muted d-block d-sm-inline ms-sm-2">(donboscoschoolvadodara.org)</small>
+                                            </div>
+                                            <a href="https://www.donboscoschoolvadodara.org/" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill mt-2 mt-sm-0">
+                                                Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                            </a>
+                                        </div>
+                                        <!-- Website 10 -->
+                                        <div class="project-row d-flex flex-wrap justify-content-between align-items-center">
+                                            <div>
+                                                <span class="badge bg-primary me-2">4</span>
+                                                <strong>DEO Ahmedabad City</strong>
+                                                <small class="text-muted d-block d-sm-inline ms-sm-2">(deoahmedabadcity.org)</small>
+                                            </div>
+                                            <a href="https://www.deoahmedabadcity.org/" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill mt-2 mt-sm-0">
+                                                Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                            </a>
+                                        </div>
+                                        <!-- Website 11 -->
+                                        <div class="project-row d-flex flex-wrap justify-content-between align-items-center">
+                                            <div>
+                                                <span class="badge bg-primary me-2">5</span>
+                                                <strong>SMPIC Educational Portal</strong>
+                                                <small class="text-muted d-block d-sm-inline ms-sm-2">(smpic.org)</small>
+                                            </div>
+                                            <a href="https://www.smpic.org/" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill mt-2 mt-sm-0">
+                                                Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                            </a>
+                                        </div>
+                                        <!-- Website 12 -->
+                                        <div class="project-row d-flex flex-wrap justify-content-between align-items-center">
+                                            <div>
+                                                <span class="badge bg-primary me-2">6</span>
+                                                <strong>My School Stuff Solutions</strong>
+                                                <small class="text-muted d-block d-sm-inline ms-sm-2">(myschoolstuffsolutions.com)</small>
+                                            </div>
+                                            <a href="https://www.myschoolstuffsolutions.com/" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill mt-2 mt-sm-0">
+                                                Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                            </a>
+                                        </div>
+                                        <!-- Website 14 -->
+                                        <div class="project-row d-flex flex-wrap justify-content-between align-items-center">
+                                            <div>
+                                                <span class="badge bg-primary me-2">7</span>
+                                                <strong>MAC EDMS (School ERP)</strong>
+                                                <small class="text-muted d-block d-sm-inline ms-sm-2">(macedms.com)</small>
+                                            </div>
+                                            <a href="https://www.macedms.com/" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill mt-2 mt-sm-0">
+                                                Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                            </a>
+                                        </div>
+                                        <!-- Website 15 -->
+                                        <div class="project-row d-flex flex-wrap justify-content-between align-items-center">
+                                            <div>
+                                                <span class="badge bg-primary me-2">8</span>
+                                                <strong>MAC Academic Solutions</strong>
+                                                <small class="text-muted d-block d-sm-inline ms-sm-2">(macademicsolutions.com)</small>
+                                            </div>
+                                            <a href="https://www.macademicsolutions.com/" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill mt-2 mt-sm-0">
+                                                Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                            </a>
+                                        </div>
+                                        <!-- Website 16 -->
+                                        <div class="project-row d-flex flex-wrap justify-content-between align-items-center">
+                                            <div>
+                                                <span class="badge bg-primary me-2">9</span>
+                                                <strong>Kumkum School</strong>
+                                                <small class="text-muted d-block d-sm-inline ms-sm-2">(kumkumschool.com)</small>
+                                            </div>
+                                            <a href="https://www.kumkumschool.com/" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill mt-2 mt-sm-0">
+                                                Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                            </a>
+                                        </div>
+                                        <!-- Website 17 -->
+                                        <div class="project-row d-flex flex-wrap justify-content-between align-items-center">
+                                            <div>
+                                                <span class="badge bg-primary me-2">10</span>
+                                                <strong>WP Stella (MAC EDMS)</strong>
+                                                <small class="text-muted d-block d-sm-inline ms-sm-2">(wpsstella.macedms.com)</small>
+                                            </div>
+                                            <a href="https://wpsstella.macedms.com/" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill mt-2 mt-sm-0">
+                                                Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                            </a>
+                                        </div>
+                                        <!-- Website 19 -->
+                                        <div class="project-row d-flex flex-wrap justify-content-between align-items-center">
+                                            <div>
+                                                <span class="badge bg-primary me-2">11</span>
+                                                <strong>Doon CIS Educational Institute</strong>
+                                                <small class="text-muted d-block d-sm-inline ms-sm-2">(dooncis.edu.in)</small>
+                                            </div>
+                                            <a href="https://dooncis.edu.in/" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill mt-2 mt-sm-0">
+                                                Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Accordion Item 2: Business, Construction, Export & NGO Websites -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#businessSitesPanel" aria-expanded="false">
+                                        <i class="fa-solid fa-building text-success me-2"></i>
+                                        Business, Construction, Export & Organization Websites (8 Sites)
+                                    </button>
+                                </h2>
+                                <div id="businessSitesPanel" class="accordion-collapse collapse" data-bs-parent="#wpProjectsAccordion">
+                                    <div class="accordion-body p-0">
+                                        <!-- Website 3 -->
+                                        <div class="project-row d-flex flex-wrap justify-content-between align-items-center">
+                                            <div>
+                                                <span class="badge bg-success me-2">12</span>
+                                                <strong>Vandan Constructions</strong>
+                                                <small class="text-muted d-block d-sm-inline ms-sm-2">(vandanconstructions.in)</small>
+                                            </div>
+                                            <a href="https://vandanconstructions.in/" target="_blank" class="btn btn-sm btn-outline-success rounded-pill mt-2 mt-sm-0">
+                                                Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                            </a>
+                                        </div>
+                                        <!-- Website 4 -->
+                                        <div class="project-row d-flex flex-wrap justify-content-between align-items-center">
+                                            <div>
+                                                <span class="badge bg-success me-2">13</span>
+                                                <strong>Jaivik Export</strong>
+                                                <small class="text-muted d-block d-sm-inline ms-sm-2">(jaivikexport.com)</small>
+                                            </div>
+                                            <a href="https://jaivikexport.com/" target="_blank" class="btn btn-sm btn-outline-success rounded-pill mt-2 mt-sm-0">
+                                                Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                            </a>
+                                        </div>
+                                        <!-- Website 6 -->
+                                        <div class="project-row d-flex flex-wrap justify-content-between align-items-center">
+                                            <div>
+                                                <span class="badge bg-success me-2">14</span>
+                                                <strong>Madadgaar Parivar NGO</strong>
+                                                <small class="text-muted d-block d-sm-inline ms-sm-2">(madadgaarparivar.org)</small>
+                                            </div>
+                                            <a href="https://madadgaarparivar.org/" target="_blank" class="btn btn-sm btn-outline-success rounded-pill mt-2 mt-sm-0">
+                                                Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                            </a>
+                                        </div>
+                                        <!-- Website 7 -->
+                                        <div class="project-row d-flex flex-wrap justify-content-between align-items-center">
+                                            <div>
+                                                <span class="badge bg-success me-2">15</span>
+                                                <strong>Shree Chamunda Construction</strong>
+                                                <small class="text-muted d-block d-sm-inline ms-sm-2">(shreechamundaconstruction.com)</small>
+                                            </div>
+                                            <a href="https://shreechamundaconstruction.com/" target="_blank" class="btn btn-sm btn-outline-success rounded-pill mt-2 mt-sm-0">
+                                                Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                            </a>
+                                        </div>
+                                        <!-- Website 8 -->
+                                        <div class="project-row d-flex flex-wrap justify-content-between align-items-center">
+                                            <div>
+                                                <span class="badge bg-success me-2">16</span>
+                                                <strong>Edutech Software Services</strong>
+                                                <small class="text-muted d-block d-sm-inline ms-sm-2">(edutechsoftwareservices.co.in)</small>
+                                            </div>
+                                            <a href="https://edutechsoftwareservices.co.in/" target="_blank" class="btn btn-sm btn-outline-success rounded-pill mt-2 mt-sm-0">
+                                                Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                            </a>
+                                        </div>
+                                        <!-- Website 9 -->
+                                        <div class="project-row d-flex flex-wrap justify-content-between align-items-center">
+                                            <div>
+                                                <span class="badge bg-success me-2">17</span>
+                                                <strong>Mindfulness Organization</strong>
+                                                <small class="text-muted d-block d-sm-inline ms-sm-2">(mindfulness.org.in)</small>
+                                            </div>
+                                            <a href="https://www.mindfulness.org.in/" target="_blank" class="btn btn-sm btn-outline-success rounded-pill mt-2 mt-sm-0">
+                                                Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                            </a>
+                                        </div>
+                                        <!-- Website 13 -->
+                                        <div class="project-row d-flex flex-wrap justify-content-between align-items-center">
+                                            <div>
+                                                <span class="badge bg-success me-2">18</span>
+                                                <strong>Kumkum Mandir</strong>
+                                                <small class="text-muted d-block d-sm-inline ms-sm-2">(kumkummandir.org)</small>
+                                            </div>
+                                            <a href="https://www.kumkummandir.org/" target="_blank" class="btn btn-sm btn-outline-success rounded-pill mt-2 mt-sm-0">
+                                                Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                            </a>
+                                        </div>
+                                        <!-- Website 18 -->
+                                        <div class="project-row d-flex flex-wrap justify-content-between align-items-center">
+                                            <div>
+                                                <span class="badge bg-success me-2">19</span>
+                                                <strong>RJ Interior Design</strong>
+                                                <small class="text-muted d-block d-sm-inline ms-sm-2">(rjinterior.macedms.com)</small>
+                                            </div>
+                                            <a href="https://rjinterior.macedms.com/" target="_blank" class="btn btn-sm btn-outline-success rounded-pill mt-2 mt-sm-0">
+                                                Visit Website <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section-5 Footer -->
+    <footer id="get-in-touch">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="text-white fw-bold">Get In Touch</h2>
+                <p class="text-secondary">Feel free to reach out for Front-End Development or WordPress projects</p>
+            </div>
+
+            <!-- Personal & Contact Information Grid -->
+            <div class="row g-4 mb-5">
+                <!-- Name & Location -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card text-center">
+                        <i class="fa-solid fa-location-dot fa-2x text-info mb-3"></i>
+                        <h6 class="text-white fw-bold">Virajkumar Undaviya</h6>
+                        <p class="small text-secondary mb-0">Ahmedabad, Gujarat, India</p>
+                    </div>
+                </div>
+                <!-- Mobile Call -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card text-center">
+                        <i class="fa-solid fa-phone fa-2x text-primary mb-3"></i>
+                        <h6 class="text-white fw-bold">Mobile Number</h6>
+                        <a href="tel:+917359870844" class="small text-decoration-none text-info">+91 73598 70844</a>
+                    </div>
+                </div>
+                <!-- WhatsApp Direct Chat -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card text-center">
+                        <i class="fa-brands fa-whatsapp fa-2x text-success mb-3"></i>
+                        <h6 class="text-white fw-bold">WhatsApp</h6>
+                        <a href="https://wa.me/917359870844" target="_blank" class="small text-decoration-none text-success">
+                            Chat on +91 73598 70844
+                        </a>
+                    </div>
+                </div>
+                <!-- LinkedIn Profile -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-card text-center">
+                        <i class="fa-brands fa-linkedin fa-2x text-primary mb-3"></i>
+                        <h6 class="text-white fw-bold">LinkedIn</h6>
+                        <a href="https://linkedin.com/in/virajkumar-undaviya-93210114b" target="_blank" class="small text-decoration-none text-info">
+                            View Professional Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-secondary">
+            <div class="text-center small text-secondary">
+                &copy; 2026-27 <strong>Virajkumar Undaviya</strong>. Designed & Coded with HTML5, CSS3, Bootstrap 5 & JavaScript.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Icon Button -->
+    <a href="https://wa.me/917359870844" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+   
+    <!-- Bootstrap 5.3 JS Bundle CDN (Accordion, Tabs, Carousel, Navbar & Modal) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript Logic -->
+    <script>
+
+        // 1. Hero section "Visit Website" button click WordPress section
+        function openWordPressAccordion() {
+            const wpSection = document.getElementById('wordpress-section');
+            const wpCollapseEl = document.getElementById('wpWebsitesCollapse');
+            
+            // Smooth scroll to WordPress section
+            wpSection.scrollIntoView({ behavior: 'smooth' });
+            
+            // Bootstrap Collapse instance has accordion open
+            const bsCollapse = new bootstrap.Collapse(wpCollapseEl, { toggle: false });
+            bsCollapse.show();
+        }      
+    </script>
+</body>
+</html>
